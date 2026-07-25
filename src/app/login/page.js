@@ -1,6 +1,6 @@
  "use client";
 
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { apiFetch } from "@/lib/api";
@@ -8,7 +8,7 @@ import { useAuth } from "@/context/AuthContext";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api";
 
-export default function LoginPage() {
+function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const { login } = useAuth();
@@ -42,7 +42,6 @@ export default function LoginPage() {
   };
 
   return (
-    
     <div className="mx-auto flex min-h-[80vh] max-w-md flex-col justify-center px-4 py-12">
       <h1 className="mb-6 text-center text-3xl font-bold text-sky-900">Login</h1>
 
@@ -90,10 +89,10 @@ export default function LoginPage() {
       </div>
 
       
-      <a href={`${API_BASE_URL}/auth/google`}
+       <a href={`${API_BASE_URL}/auth/google`}
         className="flex items-center justify-center gap-2 rounded-md border border-gray-300 py-2 text-gray-700 hover:bg-gray-50"
-      
-        Continue with Google>
+      >
+        Continue with Google
       </a>
 
       <p className="mt-6 text-center text-sm text-gray-600">
@@ -103,5 +102,13 @@ export default function LoginPage() {
         </Link>
       </p>
     </div>
+  );
+}
+
+export default function LoginPage() {
+  return (
+    <Suspense fallback={<div className="py-20 text-center text-gray-500">Loading...</div>}>
+      <LoginForm />
+    </Suspense>
   );
 }
